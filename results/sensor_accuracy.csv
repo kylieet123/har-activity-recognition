@@ -1,0 +1,4 @@
+sensor,number_of_features,accuracy
+Accelerometer only,348,90.4
+Gyroscope only,211,81.51
+Both sensors,561,95.49

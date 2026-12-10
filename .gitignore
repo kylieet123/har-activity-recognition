@@ -1,0 +1,5 @@
+# the dataset is too big for GitHub, download it from UCI (see README)
+data/UCI HAR Dataset/
+*.zip
+__pycache__/
+.DS_Storevenv/

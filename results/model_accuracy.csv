@@ -1,0 +1,6 @@
+model,accuracy
+Logistic Regression,95.49
+SVM,95.42
+Random Forest,92.77
+k-Nearest Neighbors,88.36
+Decision Tree,86.26

@@ -1,0 +1,11 @@
+feature,f_score
+fBodyAccJerk-entropy()-X,36918.10388307188
+tGravityAcc-mean()-X,29362.642369299876
+tGravityAcc-min()-X,28175.40283345685
+fBodyAccJerk-entropy()-Y,28115.915817491914
+tGravityAcc-max()-X,26686.804094502153
+tGravityAcc-energy()-X,25981.558817249166
+fBodyBodyAccJerkMag-entropy(),23619.24570447858
+tBodyAccJerkMag-entropy(),23437.114915289778
+fBodyAcc-entropy()-X,23221.614155617397
+tBodyAccJerk-entropy()-X,22267.085934528168
