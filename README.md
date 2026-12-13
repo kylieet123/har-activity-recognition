@@ -116,4 +116,4 @@ Limitations: only 30 people, one phone model, the phone was always worn on the w
 
 [5] W. McKinney, "Data structures for statistical computing in Python," in Proc. 9th Python in Science Conf., 2010, pp. 56-61.
 
-[6] Anthropic, "Claude," large language model, 2026. https://claude.ai. Used for help with debugging and charts for presentation.
+[6] Anthropic, "Claude," large language model, 2026. https://claude.ai. Used for help with debugging, simplifying code and charts for presentation.
