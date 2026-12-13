@@ -2,7 +2,7 @@
 
 CISC 5800 Final Project - Kylie Etwaroo - Fall 2026
 
-This project looks at how much a smartphone can learn about what you are doing just from its motion sensors (the accelerometer and the gyroscope). I used machine learning to recognize six everyday activities and tested how much information the models actually need to do it.
+This project looks at how much a smartphone can learn about what you are doing just from its motion sensors (the accelerometer and the gyroscope). I used machine learning techniques to recognize six everyday activities and tested how much information the models actually need to do it.
 
 ## Questions
 
@@ -16,7 +16,7 @@ This project looks at how much a smartphone can learn about what you are doing j
 Human Activity Recognition Using Smartphones, UCI Machine Learning Repository:
 https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
 
-- 30 people (ages 19 to 48) wore a Samsung Galaxy S II on their waist
+- 30 people (ages 19 to 48) wore a Samsung Galaxy SII on their waist
 - 6 activities: walking, walking upstairs, walking downstairs, sitting, standing, laying
 - The sensor signals were cut into 2.56 second windows, and each window has 561 features
 - 10,299 windows in total: 7,352 for training (21 people) and 2,947 for testing (9 different people)
@@ -116,4 +116,4 @@ Limitations: only 30 people, one phone model, the phone was always worn on the w
 
 [5] W. McKinney, "Data structures for statistical computing in Python," in Proc. 9th Python in Science Conf., 2010, pp. 56-61.
 
-[6] Anthropic, "Claude," large language model, 2026. https://claude.ai. Used for help with debugging, simplifying code and charts for presentation.
+[6] Anthropic, "Claude," large language model, 2026. https://claude.ai. Used for help with debugging, simplifying code, and charts for presentation.
