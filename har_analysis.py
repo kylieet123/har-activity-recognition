@@ -3,11 +3,11 @@
 # Recognizing everyday activities from smartphone sensor data (UCI HAR dataset)
 #
 # This script runs all the experiments for the project:
-#   1. Compare 5 models using all 561 features
-#   2. Look at which activities are the hardest (Logistic Regression)
-#   3. Use fewer features (5, 10, 20, 50, 100, 200, all 561)
-#   4. Use only one sensor (accelerometer only, gyroscope only)
-# All results are saved in the results folder as CSV files and charts.
+# Compare 5 models using all 561 features
+# Look at which activities are the hardest (Logistic Regression)
+# Use fewer features (5, 10, 20, 50, 100, 200, all 561)
+# Use only one sensor (accelerometer only, gyroscope only)
+# All results are saved in the results folder as CSV files and charts/pngs.
 
 import os
 
@@ -34,26 +34,22 @@ pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
 
 # Load the data
-
 def load_text_file(file_path):
     # the dataset files are numbers separated by spaces with no header row
     return pd.read_csv(file_path, sep=r"\s+", header=None)
 
 
-print("Loading the data...")
+print("The data is loading...")
 
 training_features = load_text_file(os.path.join(data_folder, "train", "X_train.txt"))
 test_features = load_text_file(os.path.join(data_folder, "test", "X_test.txt"))
-
 training_labels = load_text_file(os.path.join(data_folder, "train", "y_train.txt"))[0]
 test_labels = load_text_file(os.path.join(data_folder, "test", "y_test.txt"))[0]
-
 training_subjects = load_text_file(os.path.join(data_folder, "train", "subject_train.txt"))[0]
 test_subjects = load_text_file(os.path.join(data_folder, "test", "subject_test.txt"))[0]
 
 # features.txt has the name of each of the 561 features
 feature_names = load_text_file(os.path.join(data_folder, "features.txt"))[1].tolist()
-
 # activity_labels.txt matches each number (1-6) to an activity name
 activity_table = load_text_file(os.path.join(data_folder, "activity_labels.txt"))
 activity_names = dict(zip(activity_table[0], activity_table[1]))
@@ -69,7 +65,6 @@ print("Test windows:", test_features.shape[0])
 print("Number of features:", training_features.shape[1])
 print("Training people:", training_subjects.nunique())
 print("Test people:", test_subjects.nunique())
-
 # check that no person is in both the training set and the test set
 people_in_both = set(training_subjects) & set(test_subjects)
 print("People in both training and test:", len(people_in_both))
@@ -80,7 +75,6 @@ print("\nTest windows per activity:")
 print(test_labels.value_counts().reindex(activity_order))
 
 # Models
-
 def make_model(model_name):
     # the same settings are used in every experiment
     if model_name == "Logistic Regression":
@@ -93,7 +87,6 @@ def make_model(model_name):
         return KNeighborsClassifier(n_neighbors=5)
     if model_name == "Decision Tree":
         return DecisionTreeClassifier(random_state=random_seed)
-
 
 def train_and_test(model_name, train_x, train_y, test_x, test_y, number_of_features=None):
     # the scaler and feature selection are inside the pipeline, so they only learn from the training data and never see the test set
@@ -109,9 +102,7 @@ def train_and_test(model_name, train_x, train_y, test_x, test_y, number_of_featu
     return pipeline, predictions, accuracy
 
 # Experiment 1: compare 5 models with all 561 features
-
-print("\n--- Experiment 1: comparing 5 models (all 561 features) ---")
-
+print("Experiment 1: comparing 5 models (all 561 features)")
 model_names = ["Logistic Regression", "SVM", "Random Forest",
                "k-Nearest Neighbors", "Decision Tree"]
 
@@ -121,7 +112,6 @@ for model_name in model_names:
         model_name, training_features, training_labels, test_features, test_labels)
     print(model_name, "accuracy:", round(accuracy * 100, 2), "%")
     model_results.append({"model": model_name, "accuracy": round(accuracy * 100, 2)})
-
     # keep the Logistic Regression predictions for experiment 2
     if model_name == "Logistic Regression":
         logistic_predictions = predictions
@@ -140,10 +130,8 @@ for i, accuracy in enumerate(model_results["accuracy"]):
 plt.tight_layout()
 plt.savefig(os.path.join(results_folder, "model_accuracy.png"))
 plt.close()
-
 # Experiment 2: which activities are the hardest? (Logistic Regression)
-
-print("\n--- Experiment 2: hardest activities (Logistic Regression) ---")
+print("Experiment 2: hardest activities (Logistic Regression)")
 
 report = classification_report(test_labels, logistic_predictions, labels=activity_order, digits=4)
 print(report)
@@ -181,10 +169,9 @@ plt.close()
 
 # Experiment 3: using fewer features (Logistic Regression)
 
-print("\n--- Experiment 3: fewer features (Logistic Regression) ---")
+print("Experiment 3: fewer features (Logistic Regression)")
 
 feature_counts = [5, 10, 20, 50, 100, 200, 561]
-
 feature_count_results = []
 for number_of_features in feature_counts:
     pipeline, predictions, accuracy = train_and_test(
@@ -221,9 +208,7 @@ print("\nTop 10 features:")
 print(top_features)
 
 # Experiment 4: one sensor at a time (Logistic Regression)
-
-
-print("\n--- Experiment 4: one sensor at a time (Logistic Regression) ---")
+print("Experiment 4: one sensor at a time (Logistic Regression)")
 
 # split the features by their names
 # "Acc" or "gravity" = accelerometer, "Gyro" = gyroscope
@@ -239,7 +224,7 @@ for column_number, name in enumerate(feature_names):
 
 print("Accelerometer features:", len(accelerometer_columns))
 print("Gyroscope features:", len(gyroscope_columns))
-print("Left out (mix both):", len(feature_names) - len(accelerometer_columns) - len(gyroscope_columns))
+print("Left out (the mix both):", len(feature_names) - len(accelerometer_columns) - len(gyroscope_columns))
 
 sensor_groups = {
     "Accelerometer only": accelerometer_columns,
