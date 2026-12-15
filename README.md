@@ -70,32 +70,32 @@ Model settings (the same in every experiment):
 |---|---|
 | Logistic Regression | 95.49% |
 | SVM | 95.42% |
-| Random Forest | 92.74% |
+| Random Forest | 92.77% |
 | k-Nearest Neighbors | 88.36% |
-| Decision Tree | 86.22% |
+| Decision Tree | 86.26% |
 
 **Hardest activities (Logistic Regression)**
 
-Walking (99.4%) and laying (98.9%) were the easiest. Sitting was the hardest at 87.6%: 58 of the 491 sitting windows were predicted as standing.
+Walking (99.4%) and laying (99.1%) were the easiest. Sitting was the hardest at 87.6%: 58 of the 491 sitting windows were predicted as standing.
 
 **Fewer features (Logistic Regression)**
 
 | Features kept | Accuracy |
 |---|---|
 | 5 | 71.4% |
-| 10 | 76.2% |
-| 20 | 86.3% |
+| 10 | 76.3% |
+| 20 | 86.4% |
 | 50 | 89.9% |
-| 100 | 93.0% |
-| 200 | 93.7% |
+| 100 | 92.9% |
+| 200 | 93.6% |
 | 561 (all) | 95.5% |
 
 **One sensor at a time (Logistic Regression)**
 
 | Sensor | Features | Accuracy |
 |---|---|---|
-| Accelerometer only | 348 | 90.43% |
-| Gyroscope only | 211 | 81.54% |
+| Accelerometer only | 348 | 90.40% |
+| Gyroscope only | 211 | 81.51% |
 | Both sensors | 561 | 95.49% |
 
 ## What it means
@@ -117,3 +117,9 @@ Limitations: only 30 people, one phone model, the phone was always worn on the w
 [5] W. McKinney, "Data structures for statistical computing in Python," in Proc. 9th Python in Science Conf., 2010, pp. 56-61.
 
 [6] Anthropic, "Claude," large language model, 2026. https://claude.ai. Used for help with debugging, simplifying code, and charts for presentation.
+
+[7] OpenAI, "ChatGPT," large language model, 2026. https://chatgpt.com. Used to check grammar and improve the flow of the report.
+
+[8] Grammarly Inc., "Grammarly," writing assistant, 2026. https://www.grammarly.com. Used to check grammar in the report.
+
+[9] J. D. Hunter, "Matplotlib: A 2D graphics environment," Computing in Science & Engineering, vol. 9, no. 3, pp. 90-95, 2007.
