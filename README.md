@@ -1,6 +1,7 @@
 # What does your phone know about you?
 
 CISC 5800 Final Project - Kylie Etwaroo - Fall 2026 - Professor Chen
+The full report is in FinalProjectSubmission_KE_CISC5800.pdf . 
 
 This project looks at how much a smartphone can learn about what you are doing just from its motion sensors (the accelerometer and the gyroscope). I used machine learning techniques to recognize six everyday activities and tested how much information the models actually need to do it.
 
